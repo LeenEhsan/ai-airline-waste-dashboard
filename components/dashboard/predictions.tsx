@@ -14,6 +14,7 @@ import {
 } from "recharts"
 import { Brain, TrendingUp, Calendar, Target } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { createRandom, SAMPLE_DATE } from "@/lib/dashboard-data"
 
 interface PredictionsCardProps {
   onClick?: () => void
@@ -21,8 +22,9 @@ interface PredictionsCardProps {
 
 // Generate prediction data
 const generatePredictionData = () => {
+  const random = createRandom(5)
   const data = []
-  const today = new Date()
+  const today = SAMPLE_DATE
   
   // Historical data (past 7 days)
   for (let i = 6; i >= 0; i--) {
@@ -30,7 +32,7 @@ const generatePredictionData = () => {
     date.setDate(date.getDate() - i)
     data.push({
       date: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-      actual: Math.round(140 + Math.random() * 40),
+      actual: Math.round(140 + random() * 40),
       predicted: null,
       type: "historical",
     })
@@ -44,7 +46,7 @@ const generatePredictionData = () => {
     data.push({
       date: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
       actual: null,
-      predicted: Math.round(baseValue + Math.random() * 20 - 10),
+      predicted: Math.round(baseValue + random() * 20 - 10),
       type: "forecast",
     })
   }

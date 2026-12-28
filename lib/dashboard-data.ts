@@ -56,38 +56,63 @@ export interface BinData {
   }
 }
 
+// Seeded generator: the same seed always returns the same sample data, so the
+// server render and the browser render match.
+export function createRandom(seed: number) {
+  let state = seed
+  return () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Fixed reference date for the sample data (matches the default filters).
+export const SAMPLE_DATE = new Date(2026, 0, 15, 12)
+
+function seedFrom(text: string) {
+  let hash = 0
+  for (const char of text) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0
+  return hash
+}
+
 // Generate realistic waste data based on filters
 export function generateWasteData(filters: {
   city?: string
   month?: number
   year?: number
 }): WasteData {
+  const random = createRandom(
+    seedFrom(`${filters.city ?? "all"}-${filters.month ?? "all"}-${filters.year ?? "all"}`)
+  )
   const baseWaste = 1200 // kg
   const monthMultiplier = filters.month ? 0.8 + (filters.month / 12) * 0.4 : 1
-  const total = Math.round(baseWaste * monthMultiplier * (0.9 + Math.random() * 0.2))
+  const total = Math.round(baseWaste * monthMultiplier * (0.9 + random() * 0.2))
   
   return {
     total,
     paper: Math.round(total * 0.35),
     plastic: Math.round(total * 0.45),
     metal: Math.round(total * 0.20),
-    recyclingRate: Math.round(42 + Math.random() * 18),
+    recyclingRate: Math.round(42 + random() * 18),
   }
 }
 
 export function generateFlightWasteData(): FlightWasteData[] {
+  const random = createRandom(2)
   return flights.map((flight) => {
     const baseWaste = flight.capacity * 0.4 // ~0.4kg per passenger
-    const total = Math.round(baseWaste * (0.85 + Math.random() * 0.3))
+    const total = Math.round(baseWaste * (0.85 + random() * 0.3))
     return {
       flightId: flight.id,
       route: flight.route,
-      date: new Date().toISOString().split("T")[0],
+      date: "2026-01-15",
       total,
       paper: Math.round(total * 0.32),
       plastic: Math.round(total * 0.48),
       metal: Math.round(total * 0.20),
-      recyclingRate: Math.round(38 + Math.random() * 24),
+      recyclingRate: Math.round(38 + random() * 24),
     }
   })
 }
@@ -162,13 +187,14 @@ export const smartBins: BinData[] = [
 ]
 
 export function generateTimeSeriesData(days: number = 7) {
+  const random = createRandom(3)
   const data = []
-  const now = new Date()
+  const now = SAMPLE_DATE
   
   for (let i = days - 1; i >= 0; i--) {
     const date = new Date(now)
     date.setDate(date.getDate() - i)
-    const baseWaste = 150 + Math.random() * 50
+    const baseWaste = 150 + random() * 50
     
     data.push({
       date: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
@@ -183,13 +209,14 @@ export function generateTimeSeriesData(days: number = 7) {
 }
 
 export function generateHourlyData() {
+  const random = createRandom(4)
   const data = []
   for (let hour = 6; hour <= 22; hour += 2) {
-    const baseWaste = 20 + Math.random() * 30
+    const baseWaste = 20 + random() * 30
     data.push({
       time: `${hour.toString().padStart(2, "0")}:00`,
       waste: Math.round(baseWaste),
-      recyclable: Math.round(baseWaste * (0.4 + Math.random() * 0.2)),
+      recyclable: Math.round(baseWaste * (0.4 + random() * 0.2)),
     })
   }
   return data

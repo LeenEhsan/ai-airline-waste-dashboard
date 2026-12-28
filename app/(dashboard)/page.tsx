@@ -74,7 +74,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="text-sm text-muted-foreground">
-          Last updated: {new Date().toLocaleTimeString()}
+          Sample data, January 2026
         </div>
       </div>
 
