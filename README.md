@@ -4,6 +4,8 @@
 
 A dashboard concept for tracking in-flight and airport waste, comparing flights, and monitoring smart recycling bins.
 
+Built by a team at a hackathon. I was responsible for the frontend and the UI/UX design, starting from [the first screens in Figma](https://www.figma.com/design/yTrupQkiiEimwRld43tub4/PureSky-%E2%80%94-Initial-UI-UX-Design).
+
 ![Pure Sky dashboard](docs/dashboard.png)
 
 ## Features
