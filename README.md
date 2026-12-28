@@ -1,5 +1,7 @@
 # Pure Sky: Airline Waste Dashboard
 
+[![Tests](https://github.com/LeenEhsan/ai-airline-waste-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/LeenEhsan/ai-airline-waste-dashboard/actions/workflows/tests.yml)
+
 A dashboard concept for tracking in-flight and airport waste, comparing flights, and monitoring smart recycling bins.
 
 ![Pure Sky dashboard](docs/dashboard.png)
@@ -30,8 +32,19 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Tests
+
+```bash
+npm test
+npm run typecheck
+```
+
+The tests cover the sample data generators and the circular impact score. They run on GitHub for every push, together with a production build.
+
 ## Project status
 
 This repository contains the frontend prototype. All flights, bins, figures and insights are sample data defined in `lib/dashboard-data.ts`.
 
 **Next steps:** connect a backend API and add image-based waste classification.
+
+See [CHANGELOG.md](CHANGELOG.md) for recent changes.
